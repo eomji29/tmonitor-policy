@@ -49,7 +49,7 @@
 
   <section id="ko">
     <h1>TMonitor 개인정보처리방침</h1>
-    <p class="meta">최종 수정일: 2026-12-08 · 앱 이름: TMonitor (com.minimani.tmonitor)</p>
+    <p class="meta">최종 수정일: 2026-12-18 · 앱 이름: TMonitor (com.minimani.tmonitor)</p>
 
     <h2>1. 개인정보의 수집 및 이용</h2>
     <p>TMonitor(이하 "앱")는 별도의 회원가입이나 로그인을 요구하지 않으며, 개발자가 사용자의 이름, 전화번호, 주소 등 직접적인 개인식별정보를 자체 서버에 수집하거나 저장하지 않습니다.</p>
@@ -57,15 +57,16 @@
     <h2>2. 권한 사용 안내 (카메라 및 USB)</h2>
     <ul>
       <li><strong>카메라 권한(CAMERA) 및 USB 호스트 기능</strong>: Android 운영체제 정책상 외부 USB-C UVC 캡쳐보드의 영상 스트림에 접근하기 위해 카메라 권한이 필요합니다.</li>
-      <li>앱은 캡쳐보드로부터 입력된 영상을 태블릿 화면에 실시간으로 표시하는 용도로만 해당 권한을 사용하며, 기기 내장 카메라 촬영, 영상/이미지 녹화, 로컬 파일 저장 또는 외부 서버 전송을 일절 수행하지 않습니다.</li>
+      <li>앱은 캡쳐보드로부터 입력된 영상을 태블릿 화면에 실시간으로 표시하는 용도로만 해당 권한을 사용하며, 기기 내장 카메라 촬영, 영상 자동 녹화·저장 또는 외부 서버 전송을 일절 수행하지 않습니다.</li>
+      <li><strong>저장소 권한 미요구 (스냅샷)</strong>: 사용자가 미니 바의 [캡처] 버튼을 직접 누른 경우에만 현재 화면을 1장의 이미지(PNG)로 저장하며, 이를 위해 별도의 저장소 접근 권한을 요청하지 않습니다.</li>
     </ul>
 
     <h2>3. 기기 내부 저장 데이터</h2>
-    <p>앱은 사용자 편의를 위해 다음 설정값만 사용자 기기 내부(SharedPreferences)에 저장하며 외부로 전송하지 않습니다.</p>
+    <p>앱은 사용자 편의를 위해 다음 데이터만 사용자 기기 내부에 저장하며 개발자 서버 등 외부로 전송하지 않습니다.</p>
     <ul>
-      <li>화면 비율, 화질 프리셋, 세로 피벗 회전 설정</li>
-      <li>보상형 광고 시청에 따른 24시간 광고 숨김 만료 시각</li>
-      <li>Google Play 인앱 리뷰 요청 주기</li>
+      <li><strong>표시 설정 (SharedPreferences)</strong>: 화면 비율, 화질 프리셋, 세로 피벗 회전, 수동 선택 해상도·FPS·포맷 설정</li>
+      <li><strong>광고 숨김 및 리뷰 주기 (SharedPreferences)</strong>: 보상형 광고 시청에 따른 24시간 광고 숨김 만료 시각, Google Play 인앱 리뷰 요청 주기</li>
+      <li><strong>스냅샷 이미지 (사용자 직접 [캡처] 시에만)</strong>: Android 10 이상에서는 시스템 MediaStore를 통해 기기 갤러리(<code>Pictures/TMonitor</code>)에 저장됩니다. Android 7~9에서는 즉시 공유 기능을 위해 앱 내부 임시 캐시에 최대 12장까지 저장되며 오래된 파일부터 자동 삭제됩니다. 저장된 이미지는 사용자가 [공유] 버튼으로 직접 선택한 앱 외에 외부로 전송되지 않습니다.</li>
     </ul>
 
     <h2>4. 제3자 서비스 및 광고 (데이터 공유)</h2>
@@ -90,7 +91,7 @@
 
   <section id="en">
     <h1>Privacy Policy for TMonitor</h1>
-    <p class="meta">Last Updated: December 8, 2026 · App Name: TMonitor (com.minimani.tmonitor)</p>
+    <p class="meta">Last Updated: December 18, 2026 · App Name: TMonitor (com.minimani.tmonitor)</p>
 
     <h2>1. Information We Collect</h2>
     <p>TMonitor ("the App") does not require user registration or login, and the developer does not collect or store personally identifiable information on proprietary servers.</p>
@@ -98,11 +99,16 @@
     <h2>2. Camera and USB Permissions</h2>
     <ul>
       <li><strong>Camera (CAMERA) &amp; USB Host</strong>: Android requires the Camera permission to access external USB Video Class (UVC) capture devices.</li>
-      <li>The App uses this permission solely to render the real-time video feed from your connected USB capture card onto your tablet screen. The App never uses the built-in device camera to take photos or record videos, and never saves or transmits video data to any server.</li>
+      <li>The App uses this permission solely to render the real-time video feed from your connected USB capture card onto your tablet screen. The App never uses the built-in device camera to take photos or record videos, and never automatically records, saves, or transmits video data to any external server.</li>
+      <li><strong>No Extra Storage Permission (Snapshots)</strong>: The App saves a single still image (PNG) of the current display only when you explicitly tap the Capture button in the mini bar, without requesting additional storage permissions.</li>
     </ul>
 
     <h2>3. Local Device Storage</h2>
-    <p>The App stores only non-personal preferences locally on your device (display aspect ratio, picture mode, screen rotation, 24-hour rewarded ad-free expiration timestamp, and in-app review prompt cooldown).</p>
+    <p>The App stores only the following data locally on your device and never transmits it to developer servers:</p>
+    <ul>
+      <li><strong>App Preferences (SharedPreferences)</strong>: Display aspect ratio, picture mode, vertical pivot rotation, manual resolution/FPS/format preference, 24-hour rewarded ad-free expiration timestamp, and in-app review prompt cooldown.</li>
+      <li><strong>Snapshots (Only When You Tap Capture)</strong>: On Android 10 and above, PNG snapshots are saved to your device's Gallery (<code>Pictures/TMonitor</code>) via Android's MediaStore API. On Android 7–9, up to 12 temporary PNG files are kept in the App's internal cache solely to support instant sharing via the Android Share Sheet (older files are automatically removed). Snapshots are never uploaded to our servers and are only shared with apps you explicitly choose.</li>
+    </ul>
 
     <h2>4. Third-Party Services &amp; Advertising</h2>
     <p>To keep the App free and improve stability, the App uses third-party services provided by Google. These providers may collect and process device identifiers (Advertising ID), IP address / approximate location, ad interaction data, and crash/diagnostic logs under their own privacy policies:</p>
@@ -126,7 +132,7 @@
 
   <section id="ja">
     <h1>TMonitor プライバシーポリシー</h1>
-    <p class="meta">最終更新日: 2026年12月8日 · アプリ名: TMonitor (com.minimani.tmonitor)</p>
+    <p class="meta">最終更新日: 2026年12月18日 · アプリ名: TMonitor (com.minimani.tmonitor)</p>
 
     <h2>1. 個人情報の収集および利用</h2>
     <p>TMonitor（以下「本アプリ」）は、会員登録やログインを必要とせず、開発者が氏名・電話番号・住所などの個人を特定できる情報を自社サーバーに収集・保存することはありません。</p>
@@ -134,15 +140,16 @@
     <h2>2. 権限の使用について（カメラおよびUSB）</h2>
     <ul>
       <li><strong>カメラ権限 (CAMERA) およびUSBホスト機能</strong>: Android OSの仕様上、外付けUSB-C UVCキャプチャーボードの映像ストリームへアクセスするためにカメラ権限が必要です。</li>
-      <li>本アプリは、接続されたキャプチャーボードからの映像をタブレット画面にリアルタイム表示する目的のみに本権限を使用します。端末内蔵カメラでの撮影、録画、ローカル保存、および外部サーバーへの送信は一切行いません。</li>
+      <li>本アプリは、接続されたキャプチャーボードからの映像をタブレット画面にリアルタイム表示する目的のみに本権限を使用します。端末内蔵カメラでの撮影、自動録画・自動保存、および外部サーバーへの送信は一切行いません。</li>
+      <li><strong>追加ストレージ権限不要（スナップショット）</strong>: ユーザーがミニバーの［キャプチャ］ボタンを直接タップした場合にのみ、現在の表示画面を1枚の静止画（PNG）として保存します。この機能のために追加のストレージ権限は要求しません。</li>
     </ul>
 
     <h2>3. 端末内に保存されるデータ</h2>
-    <p>本アプリは利便性向上のため、以下の設定値のみを端末内（SharedPreferences）に保存し、外部へ送信しません。</p>
+    <p>本アプリは利便性向上のため、以下のデータのみを端末内に保存し、開発者サーバー等の外部へ送信しません。</p>
     <ul>
-      <li>画面比率、画質プリセット、縦ピボット回転の設定</li>
-      <li>リワード広告視聴による24時間広告非表示の有効期限</li>
-      <li>Google Playアプリ内レビュー表示のクールダウン時刻</li>
+      <li><strong>表示設定（SharedPreferences）</strong>: 画面比率、画質プリセット、縦ピボット回転、手動選択した解像度・FPS・フォーマット設定</li>
+      <li><strong>広告非表示およびレビュー周期（SharedPreferences）</strong>: リワード広告視聴による24時間広告非表示の有効期限、Google Playアプリ内レビュー表示のクールダウン時刻</li>
+      <li><strong>スナップショット画像（ユーザーが［キャプチャ］した場合のみ）</strong>: Android 10以降ではシステムのMediaStore経由で端末のギャラリー（<code>Pictures/TMonitor</code>）に保存されます。Android 7〜9では共有機能のためにアプリ内の一時キャッシュへ最大12枚まで保存され、古いファイルから自動的に削除されます。保存された画像は、ユーザーが［共有］ボタンで明示的に選択したアプリ以外に送信されることはありません。</li>
     </ul>
 
     <h2>4. 第三者サービスおよび広告（データ共有）</h2>
